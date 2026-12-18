@@ -163,7 +163,7 @@ This is the complete target tree. Directories and crates are created when their 
 
 ## 6. Runtime and persistence
 
-Rust is the planned shared-core language. The exact UI frameworks and media backend remain decisions for later evidence-based ADRs. SQLite is a candidate for cache metadata; media bytes remain in managed files or platform-approved storage. No database or media backend is claimed implemented in G1.
+Rust is the accepted language for the shared domain core and synchronization engines. Kotlin is the accepted language for the Android application shell and device integration. The Desktop UI language/framework remains open and requires a later evidence-based ADR. Platform shells must call the Rust core through explicit interfaces; they must not duplicate synchronization policy. The bridge technology for Android and the media backend remain subject to implementation validation and separate decisions. SQLite is a candidate for cache metadata; media bytes remain in managed files or platform-approved storage. No database or media backend is claimed implemented in G1. See [ADR-007 — Programming Language Strategy](decisions/ADR-007-programming-language-strategy.md).
 
 ## 7. Failure boundaries
 
