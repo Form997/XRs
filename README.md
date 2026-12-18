@@ -14,7 +14,7 @@ The initial engineering direction is a **Modular Monolith**: one application/sys
 | Architecture style | Modular Monolith |
 | Directory architecture | Specified |
 | Git branch model | Specified |
-| G1 documents | In progress |
+| G1 documents | 11 baseline documents + 7 ADRs drafted; review pending |
 | Runtime implementation | Not started |
 | Platform integrations | Not verified |
 
@@ -82,3 +82,4 @@ G1 is complete only when its required documents agree with one another, module o
 
 - 2026-12-18 — Initialized the XRs repository and established the project identity and initial engineering direction.
 - 2026-12-18 — Accepted ADR-007: Rust shared core, Kotlin Android application, Desktop UI/framework deferred.
+- 2026-12-18 — Added ADR-001 through ADR-006 and completed the initial 18-document G1 documentation set; G1 review and acceptance remain pending.
