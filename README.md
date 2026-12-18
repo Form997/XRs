@@ -14,7 +14,7 @@ The initial engineering direction is a **Modular Monolith**: one application/sys
 | Architecture style | Modular Monolith |
 | Directory architecture | Specified |
 | Git branch model | Specified |
-| G1 documents | In progress |
+| G1 documents | 11 baseline documents + 7 ADRs drafted; review pending |
 | Runtime implementation | Not started |
 | Platform integrations | Not verified |
 
@@ -29,7 +29,7 @@ A fully disconnected device cannot observe live changes occurring elsewhere. Dur
 ## Architecture principles
 
 - Modular Monolith; no premature microservices.
-- Rust is the planned foundation for shared synchronization and media-domain logic.
+- Rust is the accepted language for the shared synchronization and media-domain core; Kotlin is the accepted language for the Android application layer. Desktop UI language/framework remains open.
 - Platform UI and device integration must not duplicate synchronization policy.
 - Explicit contracts between clock, timeline, media, cache, recovery, and platform-adapter modules.
 - Testable state machines, deterministic fixtures, observability, and documented failure behavior.
@@ -81,3 +81,5 @@ G1 is complete only when its required documents agree with one another, module o
 ## Changelog
 
 - 2026-12-18 — Initialized the XRs repository and established the project identity and initial engineering direction.
+- 2026-12-18 — Accepted ADR-007: Rust shared core, Kotlin Android application, Desktop UI/framework deferred.
+- 2026-12-18 — Added ADR-001 through ADR-006 and completed the initial 18-document G1 documentation set; G1 review and acceptance remain pending.
