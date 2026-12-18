@@ -56,15 +56,27 @@ Naming a platform in the research scope does not imply that its APIs, media mani
 ## 6. Architectural decisions
 
 - Modular Monolith.
-- Rust planned for shared domain and synchronization core.
+- Rust is accepted for the shared domain and synchronization core.
+- Kotlin is accepted for the Android application layer and device integration.
+- Desktop UI language/framework remains open pending a later ADR.
 - Platform-specific UI and device integration remain at the edges.
 - Modules communicate through explicit contracts.
 - Storage and media access must be permission-aware and auditable.
 
-## 7. Success criteria for G1
+## 7. Accepted architecture decisions
+
+- ADR-001: Modular Monolith.
+- ADR-002: Rust Shared Core.
+- ADR-003: Clock and Time-Domain Model.
+- ADR-004: Media and Program Timeline Mapping.
+- ADR-005: Offline Cache and Storage Model (backend still TBD).
+- ADR-006: Capability-Based Platform Adapters.
+- ADR-007: Programming Language Strategy (Rust core, Kotlin Android, Desktop UI/framework deferred).
+
+## 8. Success criteria for G1
 
 G1 succeeds when requirements, module boundaries, timeline and clock concepts, offline behavior, platform feasibility rules, security constraints, and verification strategy are documented consistently. G1 is documentation and architecture work; it does not constitute a working playback implementation.
 
-## 8. Governance
+## 9. Governance
 
 Any change to project scope, module ownership, security posture, or core architecture must be reviewed and recorded as an Architecture Decision Record (ADR). Claims of implementation or platform compatibility require reproducible evidence.
