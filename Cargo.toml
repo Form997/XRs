@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/clock-engine"]
+resolver = "2"
