@@ -15,7 +15,7 @@ The initial engineering direction is a **Modular Monolith**: one application/sys
 | Directory architecture | Specified |
 | Git branch model | Specified |
 | G1 documents | 11 baseline documents + 7 ADRs drafted; review pending |
-| Runtime implementation | Not started |
+| Runtime implementation | G2 experimental Rust program clock, no playback engine yet |
 | Platform integrations | Not verified |
 
 This repository distinguishes **planned**, **specified**, **implemented**, and **verified** work. A platform or feature must not be described as supported until its lawful access path and behavior have been tested with evidence.
@@ -83,3 +83,13 @@ G1 is complete only when its required documents agree with one another, module o
 - 2026-12-18 — Initialized the XRs repository and established the project identity and initial engineering direction.
 - 2026-12-18 — Accepted ADR-007: Rust shared core, Kotlin Android application, Desktop UI/framework deferred.
 - 2026-12-18 — Added ADR-001 through ADR-006 and completed the initial 18-document G1 documentation set; G1 review and acceptance remain pending.
+
+## G2 lab · Follow a live timeline through a simulated outage
+
+Run `cargo test --locked` and `cargo run --locked --example outage` with Rust 1.70 or later and a Cargo version supporting lockfile v4. No media, network service or API key is required.
+
+The injected clock starts at program second 5 with 100 µs of uncertainty. In the example only, drift is bounded by 50 ppm and the horizon is three seconds. At three seconds the position is 8,000,000 µs with uncertainty 250 µs. The next observation at four seconds has status Stale with no usable position. These values are lab settings.
+
+To practice, change the rate to 500,000 ppm, predict the position at three seconds and compare it with the output. Repeat with a paused program. Set max uncertainty to 120 µs and check that the first silent second is Degraded. Reset the epoch after a simulated reboot and check that an observation is required before prediction can resume.
+
+Only pass trusted, current observations of the same program to the clock. The adapter must verify identity, authorization, freshness, provenance and epoch. Explicitly reset on discontinuity. Drift is a measurement for a future correction policy. This crate does not fetch media, change playback speed or guarantee synchronization offline.
